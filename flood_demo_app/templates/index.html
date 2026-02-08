@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Flood Response Dashboard</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="no-sidebar-container">
+      <!-- Header with Logo -->
+      <header class="main-header">
+        <img src="/static/image/logo.png" alt="Logo" class="header-logo" />
+        <h1>Quantum Flood Response Dashboard</h1>
+        <p>AI-POWERED FLOOD PREDICTION & SHELTER OPTIMIZATION</p>
+      </header>
+
+      <!-- Two Cards Layout -->
+      <div class="two-cards-container">
+        <!-- Card 1: Flood Prediction (Quantum CNN) -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-atom"></i> Flood Prediction</h2>
+            <p class="card-subtitle">Quantum CNN Model</p>
+          </div>
+          
+          <div class="card-body">
+            <div class="upload-section">
+              <label>
+                <i class="fas fa-upload"></i> Upload Satellite Image
+              </label>
+              <input 
+                type="file" 
+                id="satellite-image-input" 
+                accept="image/*"
+                class="file-input"
+              />
+              <small>
+                <i class="fas fa-info-circle"></i> Upload for quantum-powered flood detection
+              </small>
+            </div>
+
+            <button id="analyze-image-btn" class="action-btn">
+              <i class="fas fa-search"></i> Analyze with Quantum CNN
+            </button>
+
+            <!-- Results -->
+            <div id="image-analysis-result" class="hidden result-section">
+              <div class="image-comparison">
+                <div class="image-box">
+                  <h4>Uploaded</h4>
+                  <div class="image-container">
+                    <img id="uploaded-image-preview" src="" alt="Uploaded" style="display: none;" />
+                  </div>
+                </div>
+                <div class="arrow-icon"><i class="fas fa-arrow-right"></i></div>
+                <div class="image-box">
+                  <h4>Result</h4>
+                  <div class="result-container">
+                    <div class="loading-spinner hidden" id="image-spinner"></div>
+                    <div id="flood-prediction-text" class="hidden prediction-result">
+                      <div class="result-icon" id="flood-icon">🌊</div>
+                      <h3 id="flood-status">FLOOD DETECTED</h3>
+                      <p id="flood-confidence" class="confidence-text">Confidence: 95.2%</p>
+                      <div class="details-box">
+                        <small>Classification</small>
+                        <div class="details-grid">
+                          <div>
+                            <span>Flood:</span>
+                            <strong id="flood-pixels" class="danger-text">0%</strong>
+                          </div>
+                          <div>
+                            <span>Safe:</span>
+                            <strong id="safe-pixels" class="success-text">0%</strong>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="model-info">
+                <i class="fas fa-atom"></i> 4-Qubit Quantum CNN
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Shelter Optimization (QAOA) -->
+        <div class="dashboard-card">
+          <div class="card-header">
+            <h2><i class="fas fa-home"></i> Shelter Placement</h2>
+            <p class="card-subtitle">QAOA Optimization</p>
+          </div>
+          
+          <div class="card-body">
+            <div class="input-section">
+              <h3><i class="fas fa-cog"></i> Model Inputs</h3>
+              
+              <div class="input-group">
+                <label for="location-select">Select Region</label>
+                <select id="location-select">
+                  <option value="" disabled selected>Choose location...</option>
+                  <option value="punjab-dgkhan">Punjab - D.G. Khan</option>
+                  <option value="punjab-rajanpur">Punjab - Rajanpur</option>
+                  <option value="fe-chenab">River Chenab</option>
+                  <option value="balochistan-lasbela">Balochistan - Lasbela</option>
+                  <option value="sindh-kashmore">Sindh - Kashmore</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="shelter-count">Shelters to Place</label>
+                <input 
+                  type="number" 
+                  id="shelter-count" 
+                  min="2" 
+                  max="10" 
+                  value="4"
+                  class="number-input"
+                />
+                <small>Between 2 and 10 shelters</small>
+              </div>
+            </div>
+
+            <button id="optimize-btn" class="action-btn">
+              <i class="fas fa-bolt"></i> Run QAOA Optimization
+            </button>
+
+            <div id="shelter-result" class="result-box hidden">
+              <div class="loading-spinner hidden" id="shelter-spinner"></div>
+              <div class="result-content hidden" id="shelter-result-text">
+                <h3 class="success-title">OPTIMIZATION COMPLETE</h3>
+                
+                <div class="output-section">
+                  <h4><i class="fas fa-chart-bar"></i> Results</h4>
+                  <div class="stats-grid">
+                    <div class="stat-box">
+                      <small>Coverage</small>
+                      <div class="stat-value success-text" id="coverage-value">0%</div>
+                    </div>
+                    <div class="stat-box">
+                      <small>Time</small>
+                      <div class="stat-value info-text" id="exec-time-value">0s</div>
+                    </div>
+                    <div class="stat-box">
+                      <small>Shelters</small>
+                      <div class="stat-value warning-text" id="shelters-count-value">0</div>
+                    </div>
+                    <div class="stat-box">
+                      <small>Constraints</small>
+                      <div class="stat-value primary-text" id="constraints-value">0/4</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="meter-container">
+                  <div class="meter-fill" id="shelter-meter-fill" style="width: 0%"></div>
+                </div>
+
+                <div id="shelter-locations-list" class="locations-list">
+                  <!-- Populated by JavaScript -->
+                </div>
+
+                <small class="model-tag">Quantum-Optimized Placement</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+  </body>
+</html>

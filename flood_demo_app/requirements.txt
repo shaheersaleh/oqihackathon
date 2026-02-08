@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+jinja2
+python-multipart
+pydantic
+numpy
+joblib
+scipy
+Pillow
+torch
+qiskit
+qiskit-aer
+matplotlib
