@@ -1,0 +1,24 @@
+# Dataset images (too large for GitHub)
+archive (2)/train/*.png
+archive (2)/test/*.png
+
+# Model checkpoints
+*.pt
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# MacOS
+.DS_Store
+
+# Environment
+venv/
+env/
+ENV/
